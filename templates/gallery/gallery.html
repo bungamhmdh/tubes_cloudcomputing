@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Cloud Gallery · Bloomora{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">{% endblock %}
+{% block content %}<section class="shell section gallery-page"><span class="eyebrow">CLOUD GALLERY</span><h1>Your blooms, floating safely in the cloud ☁</h1><p class="lead">Every creation here is loaded from Amazon S3.</p>
+{% if cloud_error %}<div class="cloud-disconnected"><i class="fa-solid fa-cloud-bolt"></i><b>Cloud storage is disconnected</b><p>{{ cloud_error }}</p></div>{% endif %}
+<div class="gallery-grid">{% for item in items %}<article class="gallery-card"><img src="{{ item.url }}" alt="Bouquet"><div class="gallery-info"><h3>{{ item.Key.split('/')[-1] }}</h3><p>{{ item.LastModified.strftime('%d %B %Y · %H:%M') }} · {{ (item.Size/1024)|round(1) }} KB</p><div class="card-actions"><a href="{{ url_for('gallery.detail', key=item.Key) }}">View</a><a href="{{ url_for('gallery.download', key=item.Key) }}">Download</a><form method="post" action="{{ url_for('gallery.delete', key=item.Key) }}" onsubmit="return confirm('Delete this bloom from S3?')"><button>Delete</button></form></div></div></article>
+{% else %}{% if not cloud_error %}<div class="empty-gallery"><div>☁💐</div><h2>No blooms here yet.</h2><p>Create a bouquet and save your first memory to the cloud.</p><a class="btn primary" href="{{ url_for('editor.editor') }}">Create Your First Bouquet</a></div>{% endif %}{% endfor %}</div></section>{% endblock %}

@@ -1,0 +1,1 @@
+const menuButton=document.querySelector('.mobile-nav');const links=document.querySelector('.nav-links');if(menuButton)menuButton.addEventListener('click',()=>links.classList.toggle('open'));setTimeout(()=>document.querySelectorAll('.flash').forEach(x=>x.remove()),4500);

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Create · Bloomora{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css') }}">{% endblock %}
+{% block content %}
+<section class="editor-page shell">
+  <div class="editor-heading"><div><span class="eyebrow">BOUQUET STUDIO</span><h1>Create your little bloom ✿</h1></div>
+  <div class="progress"><span class="active">1 <b>Pick</b></span><i></i><span class="active">2 <b>Create</b></span><i></i><span>3 <b>Write</b></span><i></i><span>4 <b>Save</b></span></div></div>
+  <div class="studio-layout">
+    <aside class="asset-panel panel">
+      <div class="asset-tabs">
+        <button class="active" data-tab="flowers">Flowers</button><button data-tab="wrappers">Wrapper</button>
+        <button data-tab="ribbons">Ribbon</button><button data-tab="decorations">Decor</button><button data-tab="backgrounds">Background</button>
+      </div>
+      <div id="assetGrid" class="asset-grid"></div>
+    </aside>
+    <section class="canvas-zone panel">
+      <div id="bouquetCanvas" class="bouquet-canvas">
+        <div id="greetingPreview" class="greeting-preview"><b id="previewRecipient">For someone special</b><p id="previewMessage">A little bloom, just for you.</p><small id="previewSender">— Bloomora</small></div>
+      </div>
+      <p class="canvas-hint"><i class="fa-solid fa-hand-pointer"></i> Click an asset, then drag it anywhere on your bouquet.</p>
+    </section>
+    <aside class="control-panel panel">
+      <div class="control-block"><h3><i class="fa-solid fa-wand-magic-sparkles"></i> Your Element</h3><p id="selectionLabel" class="muted">Select an element on the canvas.</p>
+        <div class="control-grid"><button data-action="smaller">− Size</button><button data-action="bigger">+ Size</button><button data-action="left">↶ Rotate</button><button data-action="right">↷ Rotate</button><button data-action="forward">↑ Forward</button><button data-action="backward">↓ Backward</button></div>
+        <button class="danger-soft full" data-action="delete"><i class="fa-regular fa-trash-can"></i> Delete Element</button>
+      </div>
+      <div class="control-block greeting-form"><h3><i class="fa-regular fa-envelope"></i> Greeting Card</h3>
+        <label>Recipient Name<input id="recipient" maxlength="40" placeholder="For someone special"></label>
+        <label>Message<textarea id="message" maxlength="160" placeholder="A little bloom, just for you."></textarea></label>
+        <label>Sender Name<input id="sender" maxlength="40" placeholder="Bloomora"></label>
+      </div>
+    </aside>
+  </div>
+  <div class="save-bar"><input id="bouquetName" value="my-little-bloom" aria-label="Bouquet name"><button id="downloadBtn" class="btn secondary"><i class="fa-solid fa-download"></i> Download PNG</button><button id="saveBtn" class="btn primary"><i class="fa-solid fa-cloud-arrow-up"></i> Save My Bloom ♡</button></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='js/bouquet-editor.js') }}"></script><script src="{{ url_for('static', filename='js/bouquet-export.js') }}"></script>{% endblock %}

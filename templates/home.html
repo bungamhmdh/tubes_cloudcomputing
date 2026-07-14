@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Bloomora · Digital Bouquet Studio{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
+{% block content %}
+<section class="hero shell">
+  <div class="hero-copy">
+    <span class="eyebrow">☁ YOUR LITTLE CLOUD GARDEN</span>
+    <h1>Make a little bloom,<br><em>for someone special.</em></h1>
+    <p>Create your own digital bouquet and keep your special creations in the cloud.</p>
+    <a class="btn primary" href="{{ url_for('editor.editor') }}">Create a Bouquet <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-art">
+    <div class="blob"></div><div class="bouquet-emoji">💐</div>
+    <span class="float f1">✦</span><span class="float f2">♡</span><span class="float f3">☁</span>
+  </div>
+</section>
+<section class="shell section">
+  <div class="section-head"><div><span class="eyebrow">RECENT BLOOMS</span><h2>Little memories in the cloud</h2></div><a href="{{ url_for('gallery.gallery') }}">View Gallery →</a></div>
+  <div class="recent-grid">
+  {% for item in recent %}<article class="bloom-card"><img src="{{ item.url }}" alt="Saved bouquet"><div><b>{{ item.Key.split('/')[-1] }}</b><small>{{ item.LastModified.strftime('%d %b %Y') }}</small></div></article>
+  {% else %}<div class="empty-card">No blooms here yet. Your first little bloom is waiting ✿</div>{% endfor %}
+  </div>
+</section>
+<section class="how"><div class="shell section"><span class="eyebrow">HOW BLOOMORA WORKS</span><h2>Four tiny steps, one sweet bloom</h2>
+<div class="steps">{% for icon,title,text in [('🌷','Pick Your Blooms','Choose flowers and soft decorations.'),('💐','Create Your Bouquet','Move, resize and arrange every element.'),('💌','Write Your Wish','Add a little message for someone special.'),('☁','Save to the Cloud','Keep your creation safely in Amazon S3.')] %}<div class="step"><span>{{ loop.index }}</span><div class="step-icon">{{ icon }}</div><h3>{{ title }}</h3><p>{{ text }}</p></div>{% endfor %}</div>
+</div></section>
+{% endblock %}

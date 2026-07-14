@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Bloom Preview · Bloomora{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">{% endblock %}
+{% block content %}<section class="shell detail-page"><a href="{{ url_for('gallery.gallery') }}">← Back to Cloud Gallery</a><div class="detail-card"><img src="{{ url }}" alt="Bouquet preview"><div><span class="eyebrow">CLOUD BLOOM</span><h1>{{ key.split('/')[-1] }}</h1><p>This bouquet is being previewed from Amazon S3.</p><a class="btn primary" href="{{ url_for('gallery.download', key=key) }}">Download PNG</a></div></div></section>{% endblock %}
